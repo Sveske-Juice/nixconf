@@ -341,6 +341,35 @@ in {
               };
             };
 
+            "apps/vikunja" = {
+              type = "zfs_fs";
+              mountpoint = "/fast/apps/vikunja";
+              options.canmount = "off";
+              options."com.sun:auto-snapshot" = "false";
+            };
+ 
+            "apps/vikunja/postgres" = {
+              type = "zfs_fs";
+              mountpoint = "/fast/apps/vikunja/postgres";
+              options = {
+                recordsize = "16K";
+                # postgres already has it's own memory cache
+                primarycache = "metadata";
+                logbias = "throughput";
+                "com.sun:auto-snapshot" = "true";
+              };
+            };
+ 
+            "apps/vikunja/files" = {
+              type = "zfs_fs";
+              mountpoint = "/fast/apps/vikunja/files";
+              options = {
+                recordsize = "128K";
+                compression = "zstd";
+                "com.sun:auto-snapshot" = "true";
+              };
+            };
+
             "apps/sftp" = {
               type = "zfs_fs";
               mountpoint = "/fast/apps/sftp";

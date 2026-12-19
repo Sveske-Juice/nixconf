@@ -29,6 +29,7 @@
         self.nixosModules.ct-immich
         self.nixosModules.ct-netbird
         self.nixosModules.ct-netbird-router
+        self.nixosModules.ct-vikunja
 
         # Deprived
         self.nixosModules.ct-git
