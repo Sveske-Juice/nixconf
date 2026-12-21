@@ -92,17 +92,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1783617614,
-        "narHash": "sha256-d0ZLm5yZtJewZI6kU/j4wWtoqEIKgDIG8Gd/qhZkOa4=",
-        "owner": "AlexLov",
+        "lastModified": 1797831594,
+        "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
+        "owner": "nix-community",
         "repo": "disko",
-        "rev": "6747342da148f6cb28c8405a70fe00455a0ba027",
+        "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
         "type": "github"
       },
       "original": {
-        "owner": "AlexLov",
+        "owner": "nix-community",
         "repo": "disko",
-        "rev": "6747342da148f6cb28c8405a70fe00455a0ba027",
         "type": "github"
       }
     },
