@@ -347,7 +347,7 @@ in {
               options.canmount = "off";
               options."com.sun:auto-snapshot" = "false";
             };
- 
+
             "apps/vikunja/postgres" = {
               type = "zfs_fs";
               mountpoint = "/fast/apps/vikunja/postgres";
@@ -359,7 +359,7 @@ in {
                 "com.sun:auto-snapshot" = "true";
               };
             };
- 
+
             "apps/vikunja/files" = {
               type = "zfs_fs";
               mountpoint = "/fast/apps/vikunja/files";

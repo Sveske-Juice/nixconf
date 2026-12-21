@@ -142,8 +142,8 @@
               autostart = true;
             };
 
-            firewall.allowedTCPPorts = [ torrentingPort ];
-            firewall.allowedUDPPorts = [ torrentingPort ];
+            firewall.allowedTCPPorts = [torrentingPort];
+            firewall.allowedUDPPorts = [torrentingPort];
           };
 
           systemd.tmpfiles.rules = [

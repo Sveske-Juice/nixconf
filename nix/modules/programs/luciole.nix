@@ -3,7 +3,7 @@
     services.gvfs.enable = true;
 
     hjem = {
-      extraModules = [ inputs.luciole.hjemModules.default ];
+      extraModules = [inputs.luciole.hjemModules.default];
       users."${config.preferences.user.name}".programs.luciole = {
         enable = true;
       };
