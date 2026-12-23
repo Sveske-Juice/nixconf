@@ -33,6 +33,7 @@
           rootDisk = "/dev/nvme0n1";
           bootSize = "1G";
           swapSize = "32G";
+          enrollFido2 = true;
         })
       ];
 

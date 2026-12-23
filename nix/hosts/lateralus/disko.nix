@@ -6,6 +6,7 @@ in {
     rootDiskSize ? null,
     bootSize ? "1G",
     swapSize ? "1G",
+    enrollFido2 ? false,
   }: {
     disko.devices = {
       disk = {
@@ -30,17 +31,9 @@ in {
               swap = {
                 size = swapSize;
                 content = {
-                  type = "luks";
-                  name = "cryptswap";
-
-                  settings = {
-                    allowDiscards = true;
-                  };
-
-                  content = {
-                    type = "swap";
-                    randomEncryption = true;
-                  };
+                  type = "swap";
+                  randomEncryption = true;
+                  discardPolicy = "both";
                 };
               };
 
@@ -50,10 +43,16 @@ in {
                   type = "luks";
                   name = "cryptroot";
 
+                  inherit enrollFido2;
+                  enrollRecovery = enrollFido2;
+                  extraFido2EnrollArgs = lib.optionals enrollFido2 [
+                    "--fido2-with-user-presence=true"
+                    "--fido2-with-user-verification=true"
+                  ];
+
                   settings = {
                     allowDiscards = true;
                   };
-
                   content = {
                     type = "filesystem";
                     format = "ext4";
