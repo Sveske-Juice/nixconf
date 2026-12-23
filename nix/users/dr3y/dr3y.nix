@@ -6,19 +6,30 @@
     pkgs,
     ...
   }: {
-    preferences.user = {
-      name = "dr3y";
-      email = "sveske_juice@tuta.com";
-      gpgKey = "44B31C98B111DF02";
-      terminal = "kitty";
-      browser = "librewolf";
-      filemanager = "luciole";
+    preferences = {
+      user = {
+        name = "dr3y";
+        email = "sveske_juice@tuta.com";
+        gpgKey = "44B31C98B111DF02";
+        terminal = "kitty";
+        browser = "librewolf";
+        filemanager = "luciole";
+      };
+
+      pamU2f = {
+        enable = !isVM;
+        mappings."${config.preferences.user.name}" = [
+          config.keys.securityKeys.primary.pamU2f
+          config.keys.securityKeys.backup.pamU2f
+        ];
+      };
     };
 
     deploy-gpg.enable = config.preferences.secrets;
 
     imports =
       [
+        self.nixosModules.pam-u2f
         self.nixosModules.syncthing
         self.nixosModules.cisco-ssh
 
@@ -57,6 +68,7 @@
         self.nixosModules.filezilla
         self.nixosModules.localsend
         self.nixosModules.netbird
+        self.nixosModules.opencode
       ];
 
     environment.systemPackages = with pkgs; [
