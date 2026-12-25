@@ -50,6 +50,7 @@
             behind-proxy = true;
             keepalive-interval = "45s";
             auth-default-access = "deny-all";
+            web-root = "disable";
           };
         };
 
