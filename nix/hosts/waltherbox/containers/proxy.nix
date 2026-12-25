@@ -42,7 +42,7 @@
             # TODO: use security.acme to fetch certs, so we can fallback to normal caddy
             package = pkgs.caddy.withPlugins {
               plugins = ["github.com/caddy-dns/cloudflare@v0.2.4"];
-              hash = "sha256-QSiwKqKvSxhksWBF4/MlBOpyXba5xOQ2sRwA0R7399E=";
+              hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
             };
             extraConfig = ''
               (lan_only) {
