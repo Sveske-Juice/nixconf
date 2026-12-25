@@ -379,6 +379,15 @@ in {
               };
             };
 
+            "apps/ntfy" = {
+              type = "zfs_fs";
+              mountpoint = "/fast/apps/ntfy";
+              options = {
+                compression = "zstd";
+                "com.sun:auto-snapshot" = "true";
+              };
+            };
+
             "apps/sftp" = {
               type = "zfs_fs";
               mountpoint = "/fast/apps/sftp";

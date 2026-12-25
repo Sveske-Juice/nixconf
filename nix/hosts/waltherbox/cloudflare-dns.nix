@@ -39,5 +39,11 @@ in {
       content = primaryIpv4;
       comment = "Netbird";
     };
+    ntfyIpv4 = {
+      name = "ntfy";
+      type = "A";
+      content = primaryIpv4;
+      comment = "ntfy";
+    };
   };
 }
