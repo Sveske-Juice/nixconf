@@ -5,7 +5,6 @@
     ip = "192.168.1.88";
     webPort = 8082;
     trackerPort = 5027;
-    dataDir = "/var/lib/traccar";
     hostDataDir = "/fast/apps/traccar";
   in {
     containers.proxy.config.services.caddy.virtualHosts."${domain}".extraConfig = ''
@@ -21,7 +20,7 @@
       localAddress = "${ip}/24";
       extraFlags = ["--resolv-conf=off"];
 
-      bindMounts."${dataDir}" = {
+      bindMounts."/var/lib/private/traccar" = {
         hostPath = hostDataDir;
         isReadOnly = false;
       };
@@ -30,6 +29,11 @@
         imports = [
           self.nixosModules.base
         ];
+
+        # The bind mount above makes nspawn create /var/lib/private as 0755.
+        # systemd wants 0700 there to keep DynamicUser state private, so fix it.
+        systemd.tmpfiles.rules = ["z /var/lib/private 0700 root root -"];
+
         networking = {
           useHostResolvConf = false;
           nameservers = ["192.168.1.71"];
