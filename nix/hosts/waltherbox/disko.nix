@@ -370,6 +370,15 @@ in {
               };
             };
 
+            "apps/traccar" = {
+              type = "zfs_fs";
+              mountpoint = "/fast/apps/traccar";
+              options = {
+                compression = "zstd";
+                "com.sun:auto-snapshot" = "true";
+              };
+            };
+
             "apps/sftp" = {
               type = "zfs_fs";
               mountpoint = "/fast/apps/sftp";

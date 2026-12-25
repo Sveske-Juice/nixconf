@@ -41,6 +41,7 @@
               ''"radarr.lan.waltherbox.org IN A 192.168.1.72"''
               ''"firefly.lan.waltherbox.org IN A 192.168.1.72"''
               ''"tasks.lan.waltherbox.org IN A 192.168.1.72"''
+              ''"traccar.lan.waltherbox.org IN A 192.168.1.72"''
             ];
             local-data-ptr = [
             ];

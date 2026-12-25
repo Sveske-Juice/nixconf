@@ -30,6 +30,7 @@
         self.nixosModules.ct-netbird
         self.nixosModules.ct-netbird-router
         self.nixosModules.ct-vikunja
+        self.nixosModules.ct-traccar
 
         # Deprived
         self.nixosModules.ct-git
